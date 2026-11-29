@@ -473,13 +473,22 @@ private fun PerformanceCard(p: Performance, house: House?, lang: String, onOpen:
             .clickable { onOpen(p, false) },
     ) {
         Row(Modifier.padding(horizontal = 14.dp, vertical = 10.dp), verticalAlignment = Alignment.Top) {
-            Text(
-                p.time.ifBlank { "–" },
-                modifier = Modifier.width(52.dp),
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.SemiBold,
-                color = MaterialTheme.colorScheme.primary,
-            )
+            // Klockslaget i husets lokala tid, med tidszonskod (ET, CT, MT, PT …) under.
+            // 12- eller 24-timmarsklocka följer telefonens inställning.
+            val use24h = android.text.format.DateFormat.is24HourFormat(LocalContext.current)
+            Column(Modifier.width(if (use24h) 56.dp else 72.dp)) {
+                Text(
+                    if (p.time.isBlank()) "–" else formatTime(p.time, use24h),
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.SemiBold,
+                    color = MaterialTheme.colorScheme.primary,
+                    maxLines = 1,
+                )
+                val code = house?.let { zoneCode(it.tz) }.orEmpty()
+                if (p.time.isNotBlank() && code.isNotEmpty()) {
+                    Text(code, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+            }
             Column(Modifier.weight(1f)) {
                 Text(
                     title,
