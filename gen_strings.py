@@ -669,6 +669,16 @@ for _l, _v in WELCOME.items():
     assert not any(w in " ".join(_v).lower() for w in ("gratis", " free", "kostenlos", "ücretsiz", "бесплатн")), _l
 
 
+
+# Priset i välkomstrutan: det riktiga priset från Google Play, annars ett ungefärligt pris.
+WELCOME_PRICE = {'en': 'The low one-time price is %1$s.', 'sv': 'Det låga engångspriset är %1$s.', 'da': 'Den lave engangspris er %1$s.', 'nb': 'Den lave engangsprisen er %1$s.', 'nn': 'Den låge eingongsprisen er %1$s.', 'fi': 'Edullinen kertahinta on %1$s.', 'is': 'Lága eingreiðsluverðið er %1$s.', 'de': 'Der niedrige Einmalpreis beträgt %1$s.', 'fr': 'Le prix unique est de seulement %1$s.', 'it': 'Il prezzo unico è di soli %1$s.', 'es': 'El precio único es de solo %1$s.', 'pt': 'O preço único é de apenas %1$s.', 'nl': 'De lage eenmalige prijs is %1$s.', 'pl': 'Niska jednorazowa cena to %1$s.', 'cs': 'Nízká jednorázová cena je %1$s.', 'hu': 'Az alacsony egyszeri ár %1$s.', 'ru': 'Низкая разовая цена – %1$s.', 'tr': 'Düşük tek seferlik fiyat: %1$s.'}
+WELCOME_PRICE_APPROX = {'en': 'The low one-time price is about US$1 in your local currency.', 'es': 'El precio único es de solo 1 US$ aproximadamente en tu moneda local.', 'fr': 'Le prix unique est de seulement 1 $ US environ dans votre monnaie locale.'}
+KEYS = KEYS + ["welcome_price", "welcome_price_approx"]
+for _l in WELCOME_PRICE_APPROX:
+    T[_l]["welcome_price"] = WELCOME_PRICE[_l]
+    T[_l]["welcome_price_approx"] = WELCOME_PRICE_APPROX[_l]
+
+
 FMTS = {
     "en": ("EEEE d MMMM", "EEEE d MMMM yyyy", "d MMM", "d MMM yyyy"),
     "sv": ("EEEE d MMMM", "EEEE d MMMM yyyy", "d MMM", "d MMM yyyy"),
