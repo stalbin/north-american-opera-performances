@@ -109,8 +109,23 @@ func formatTime(_ hhmm: String) -> String {
     return f.string(from: d)
 }
 
-/// Tidszonen för en föreställning ("GMT", "CET" …) – bara när huset ligger i en annan tidszon än telefonen just då.
+/// Nordamerikanska zonkoder, som på husens egna sidor och i Android-appen (TimeLabels.kt): ET, CT, MT, PT.
+/// De växlar inte mellan sommar- och vintertid; Arizona och Mexiko har ingen sommartid och skrivs MST och CST.
+private let northAmericanZones: [String: String] = [
+    "America/New_York": "ET", "America/Detroit": "ET", "America/Toronto": "ET", "America/Montreal": "ET",
+    "America/Indiana/Indianapolis": "ET", "America/Kentucky/Louisville": "ET", "America/Halifax": "AT",
+    "America/Chicago": "CT", "America/Winnipeg": "CT",
+    "America/Denver": "MT", "America/Edmonton": "MT", "America/Boise": "MT",
+    "America/Phoenix": "MST",
+    "America/Los_Angeles": "PT", "America/Vancouver": "PT",
+    "America/Mexico_City": "CST", "America/Monterrey": "CST", "America/Merida": "CST",
+    "America/Anchorage": "AKT", "Pacific/Honolulu": "HST",
+]
+
+/// Tidszonen för en föreställning. Nordamerikanska hus får alltid sin kod ("PT"), eftersom husen i appen ligger
+/// i flera tidszoner; övriga ("GMT", "CET" …) visas bara när huset ligger i en annan tidszon än telefonen just då.
 func zoneCode(_ tz: String, _ day: Day, _ hhmm: String) -> String {
+    if let code = northAmericanZones[tz] { return code }
     guard let zone = TimeZone(identifier: tz), let at = day.date(at: hhmm, in: zone) else { return "" }
     if zone.secondsFromGMT(for: at) == TimeZone.current.secondsFromGMT(for: at) { return "" }
     let f = DateFormatter()

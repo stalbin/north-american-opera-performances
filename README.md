@@ -1,109 +1,101 @@
-# European Opera Performances
+# North American Opera Performances
 
-Föreställningar på operahus och operafestivaler i hela Europa – inklusive Turkiet och Ryska federationen – samlade i en app för Android och iPhone, från idag och framåt.
-Appen gäller de större operahusen och festivalerna – inte alla scener i Europa – och säger det i appen. Nordiska sommaroperor ingår inte, utom Operafestivalen i Nyslott (Savonlinna).
-Bygger på Nordic Opera Performances: de nordiska husen har egna hämtare, övriga Europa hämtas med en generell hämtare.
-(Under ikonen på hemskärmen står det kortare "European Opera"; ändra i `android/app/src/main/res/values/launcher.xml`.)
-Samma upplägg som konsertappen: GitHub hämtar spelschemat en gång per dygn och appen läser filen.
+Föreställningar på operahus och operafestivaler i USA, Kanada och Mexiko, samlade i en app för Android och iPhone, från idag och framåt.
+Appen omfattar de större operahusen och festivalerna, inte alla scener i Nordamerika, och säger det i appen.
+Under ikonen på hemskärmen står det kortare "NA Opera" (ändras i `android/app/src/main/res/values/launcher.xml`).
+I Google Play får titeln vara högst 30 tecken, så där heter appen "N. American Opera Performances".
+
+Projektet bygger på European Opera Performances och har samma upplägg: GitHub hämtar spelschemat en gång per dygn och appen läser filen.
 
 ```
-operahusens webbplatser ──(varje natt, GitHub Actions)──▶ data/forestallningar.json ──▶ appen
+operahusens webbplatser och biljettsystem ──(varje dag, GitHub Actions)──▶ data/forestallningar.json ──▶ appen
 ```
 
-## Övriga Europa – generell hämtare
+## Tidszoner
 
-Drygt hundra hus i övriga Europa listas i `scraper/houses_europe.py` och hämtas med `scraper/sources/generic.py`, som läser
-föreställningar i standardformatet schema.org (JSON-LD eller microdata) eller kort med `<time datetime=…>`. Hittas inget på
-kalendersidan letar hämtaren själv efter kalenderlänkar på startsidan och sedan JSON-LD på föreställningssidorna.
+Varje hus har sin egen tidszon (`tz` i `scraper/houses.py`, t.ex. `America/Los_Angeles`).
 
-Hus som inte publicerar sina föreställningar på något av de sätten ger 0 föreställningar; de får egna hämtare i omgångar
-(`scraper/sources/europe_custom.py` för omgång 1, `europe_custom2.py` för omgång 2: Staatsoper Unter den Linden, Volksoper,
-Magyar Állami Operaház, Teatro Massimo, Teatro Regio Torino, ENO, Salzburger Festspiele, Glyndebourne, Михайловский, НОВАТ, театр им. Джалиля (Kazan);
-Theater an der Wien hämtas med den generella hämtaren via föreställningssidorna).
+- **Hämtningen:** alla datum och klockslag sparas i husets lokala tid. Tider med tidszon från biljettsystemen
+  (t.ex. `2027-01-22T19:30:00-06:00`) räknas om till husets tid, och "idag" räknas för varje hus i husets egen tidszon
+  (`today_for()` i `run.py`, `today_in()` i `common.py`). En föreställning i Los Angeles i kväll finns alltså kvar
+  i filen även när det redan är i morgon i New York eller hos GitHub (UTC).
+- **Appen:** "Från idag" jämför varje föreställning med dagens datum *där huset ligger* (`House.today()` i `Model.kt`).
+  En användare i Europa som tittar efter midnatt ser alltså fortfarande kvällens föreställningar i Los Angeles,
+  och de försvinner först när dagen är slut i Los Angeles. Klockslagen visas i husets lokala tid, och det står i appens "Om"-text.
+- Hämtningen körs 09:17 UTC, det vill säga tidig morgon i hela Nordamerika.
 
-Omgång 3 (`europe_custom3.py`): Oper Leipzig, Teatr Wielki, Oper Graz, Staatsoper Hannover, Εθνική Λυρική Σκηνή, Theater Basel, Riga, Vilnius, Wrocław, Gdańsk, Ljubljana, Genève, Sofia, Zagreb, Valencia, Sevilla, Bukarest, Bayreuth, Belgrad, Bratislava, Bilbao, Kyiv, Helikon, MAMT, Novaja Opera, Irish National Opera, Scottish Opera, WNO, Bordeaux, Théâtre des Champs-Élysées, Marseille, Lille, Bologna, Carlo Felice, Linz, Nürnberg, Estonia (Koobin), Kraków, Budapesti Operettszínház, Liège, Odessa (operahouse.od.ua), Chișinău (tnob.md). Hus som säljer via Secutix eller Koobin hämtas med gemensamma hämtare (`fetch_secutix`, `fetch_koobin`).
+## Hämtare
 
-Några hus stänger ute automatiska hämtningar med bot-skydd eller captcha (Bayerische Staatsoper, Teatro di San Carlo,
-Мариинский театр). Skyddet kringgås inte, så de visar 0 föreställningar tills det finns en öppen källa.
-Ett nytt hus läggs till med en rad i `houses_europe.py`. Strängarna i appen (18 språk) genereras med `python3 gen_strings.py android/app/src/main/res`.
-
-Orterna visas på telefonens språk där det finns etablerade namn (Göteborg/Gothenburg, Nyslott/Savonlinna, Wien/Vienna …);
-tabellen finns i `android/app/src/main/java/se/operaappen/app/ui/CityNames.kt`.
-
-Ikonen är en egen förenklad teckning av Salle Le Peletier (Parisoperan 1821–1873), ritad i `gen_icon/draw.py`.
-
-## Nordiska operahus
-
-| Operahus | Hur datan hämtas |
+| Sätt | Hus |
 |---|---|
-| Kungliga Operan | Operans eget JSON-API (webapi.operan.se) |
-| GöteborgsOperan | Kalendersidan (data inbäddad i sidan) |
-| Malmö Opera | Kalendervyn på startsidan, sida för sida |
-| Norrlandsoperan | WordPress-API (en post per föreställning) |
-| Folkoperan | Sidan "Köp biljetter" |
-| Wermland Opera | Kalendariet |
-| Läckö Slottsopera | Biljettsystemet Nortic (länkar från lackoslott.se) |
-| Vadstena-Akademien | Nortic (länkar från vadstena-akademien.org) |
-| Opera på Skäret | Nortic (arrangörens evenemangslista) |
-| Den Andra Operan | Billetto/Nortic-länkar från denandraoperan.se och Billetto-arrangörssidan |
-| Den Jyske Opera, Aarhus + turné | Operans kalender-JSON |
-| Det Kongelige Teater, København | Teatrets kalender-API (opera, balett, konsert, musikal, dans – inte skådespel och rundvisningar) |
-| Opera Hedeland | Datumen i texten på startsidan ("Falstaff den 7., 13. og 14. august 2027") |
-| Copenhagen Opera Festival | Titel + datumrad på startsidan och programsidan för året |
-| Kongelig Sommeropera | Kommer via Det Kongelige Teaters kalender (titlar med "sommeropera") |
-| Den Norske Opera & Ballett, Oslo | Operans kalender-API, månad för månad (inte omvisningar) |
-| Bergen Nasjonale Opera | Programsidan + varje produktionssida (datumtabell eller löptext) |
-| Oscarsborgoperaen, Drøbak | Inläggen på webbplatsen (t.ex. "Turandot 2027" med alla datum) + festivalprogrammet |
-| Opera ved fjorden, Os | Kommer via Bergen Nasjonale Operas program |
-| Opera Trøndelag (Steinvikholm) | Listan på startsidan (titel, datum 22/04, biljettlänk) |
-| Opera Nordfjord | Operahuset Nordfjords program – bara det som Opera Nordfjord själva sätter upp |
-| Ringsakeroperaen | "Kommende arrangementer" på startsidan |
-| Finlands nationalopera och -balett, Helsingfors | Operans eget kalender-API (titlar på svenska) |
-| Savonlinna Opera Festival, Nyslott | Varje produktionssida ("Perjantai 9.7.2027 klo 19:00") |
-| Tampereen Ooppera | Tampere-talos sida för operan + varje evenemangssida |
-| Opera i Uleåborg | Oulu Sinfonias konsertsidor som handlar om opera |
-| Ilmajoki Music Festival | Produktionssidorna ("Pe 11.6. klo 18") |
-| Helsinki Contemporary Opera Festival | Programsidorna på oopperakesa.fi |
-| opera.fo, Tórshavn | Sidorna på opera.fo |
-| Tjóðpallur Føroya | Föreställningssidor som nämner opera |
-| Trondheim Symfoniorkester & Opera | Programmets JSON + konsertsidan för klockslag (både konserter och opera) |
+| **Tessitura/TNEW** (`scraper/sources/tnew.py`): biljettsystemets öppna evenemangslista (`POST /api/products/productionseasons`), samma anrop som husets egen sida gör | Houston Grand Opera, The Dallas Opera, Minnesota Opera, Boston Lyric Opera, San Diego Opera, Opera Theatre of Saint Louis, Lyric Opera of Kansas City, The Atlanta Opera, Arizona Opera, Utah Opera (bara operaproduktionerna i Utah Symphony \| Utah Operas kassa), Portland Opera, Cincinnati Opera, Detroit Opera, Florida Grand Opera, Opera Colorado, Austin Opera, Sarasota Opera (inte andra arrangörer i operahuset), Virginia Opera, Opera San José, Vancouver Opera, Calgary Opera, Edmonton Opera |
+| **Generell hämtare** (`scraper/sources/generic.py`): schema.org/JSON-LD på kalendersidan, och med `follow=True` även på föreställningssidorna | LA Opera, Opera Philadelphia, The Santa Fe Opera, The Glimmerglass Festival, Pittsburgh Opera, Palm Beach Opera |
+| **Egna hämtare** (`scraper/sources/na_custom.py`) | Metropolitan Opera (manuell fil, se nedan), San Francisco Opera (webbplatsens kalender-JSON), Canadian Opera Company (kalenderflödet som coc.ca använder), Opéra de Montréal (produktionssidorna, med engelska titlar från den engelska sidan), Opéra de Québec (produktionssidorna) |
 
-De minsta operorna skriver bara datumen i löptext. Den gemensamma tolken (`scraper/datetext.py`)
-klarar svenska, danska och norska skrivsätt, men saknas klockslag i texten visas föreställningen utan tid
-(Opera Hedeland visas med 20:00, som är deras vanliga starttid).
+Gemensamma delar från European Opera ligger kvar: `common.py`, `generic.py`, `datetext.py`, `sources/shared.py`
+(datumtolkning, `fetch_secutix`, `fetch_koobin` och `_merge_en` för titlar på två språk), translitterering i appen (`data/Translit.kt`).
 
-Samproduktioner som listas av två hus (t.ex. Nattfolket, Bergen + Oslo) visas bara en gång,
-under det hus som står först i listan. Dubbletter känns igen på biljettlänken.
+### Metropolitan Opera – inläst för hand
 
-Sommaroperorna och Den Andra Operan (fritt kompani som spelar i projekt) visar 0 föreställningar tills biljettsläppet: datumen dyker upp i appen automatiskt
-när operan lägger ut biljetterna (Läckö har aviserat biljettsläpp 1 december).
+Mets webbplats skickar automatiska hämtningar till en väntekö (queue-it) och visar en robotkontroll (Cloudflare).
+Skyddet kringgås inte. I stället läses säsongen in för hand till `scraper/manual/met-opera.json`, som den dagliga
+hämtningen använder (föreställningar som har passerat sorteras bort automatiskt):
 
-Alla genrer är med (opera, operett, balett/dans, musikal, konsert, barn & unga, övrigt) och kan filtreras i appen.
+1. Öppna https://www.metopera.org/calendar/ i din vanliga webbläsare, välj filtret **On Stage**, och spara varje
+   månad med Ctrl+S i `~/Downloads`.
+2. Kör `python3 scraper/manual/met_from_html.py ~/Downloads/"Calendar _ Metropolitan Opera"*.html`.
+3. Ladda upp den nya `scraper/manual/met-opera.json` till repot.
+
+Gör om det när Met lägger ut nästa säsong eller ändrar i schemat (några gånger per år). Inläst 29 november 2026:
+186 föreställningar 30 november 2026 – 24 juli 2027, inklusive American Ballet Theatres vårsäsong på Met. Utsålt och inställt syns inte.
+
+### Hus som inte går att hämta just nu (0 föreställningar)
+
+| Hus | Varför |
+|---|---|
+| Lyric Opera of Chicago | Cloudflare svarar 403 (bot-skydd). |
+| Washington National Opera (Kennedy Center) | Cloudflare svarar 403 (bot-skydd). |
+| Ópera de Bellas Artes (inba.gob.mx) | Webbplatsen svarar 403 på automatiska hämtningar. Kan fungera från GitHubs servrar i USA. |
+| Seattle Opera | Datumen laddas med JavaScript efter en sessionskontroll, och TNEW-listan är tom. Kräver en egen hämtare i nästa omgång. |
+| Chicago Opera Theater | Datumen står bara i löptext på säsongssidan ("May 19 @7:30 PM"); egen hämtare behövs. |
+| Manitoba Opera, Pacific Opera Victoria, Opera Atelier | Webbplatserna svarar inte härifrån (anslutningen bryts). Kan fungera från GitHubs servrar i Nordamerika. |
+| Central City Opera, Des Moines Metro Opera, Spoleto Festival USA | Sommarfestivaler: 2027 års föreställningar är inte publicerade ännu (biljettsläpp i januari). De dyker upp automatiskt om festivalerna publicerar dem med schema.org; annars behövs egna hämtare. |
+
+Om ett hus slutar fungera behåller appen husets föreställningar från förra lyckade hämtningen. I `data/forestallningar.json`
+står då `"status": "gammal-data"` och felet under `houses`, och i Actions-loggen syns `[FEL]` för huset.
+
+## Lägga till ett hus
+
+1. Lägg till en rad i `scraper/houses.py` med husets tidszon, t.ex.
+   `H("nytt-hus", "Ny Opera", "Stad", "US", "https://…", "America/Chicago", tnew="tickets.nyopera.org")`
+   (TNEW) eller med `calendar=[…]` för den generella hämtaren.
+2. Säljer huset biljetter via Tessitura syns det ofta på biljettadressen (`my.`, `tickets.`, `secure.` …):
+   prova `https://<värd>/events`. Annars, skriv en egen hämtare i `na_custom.py` och lägg den i `CUSTOM`.
+
+Kör hämtningen lokalt: `pip install -r scraper/requirements.txt && python scraper/run.py`
+(eller bara vissa hus: `python scraper/run.py la-opera sf-opera`). Tester: `python -m pytest scraper/tests`.
 
 ## I appen
 
-- **Ort:** skriv en ort (t.ex. Göteborg eller København – accenter behövs inte) så visas bara föreställningar där. Förslag dyker upp medan man skriver. Orten sparas till nästa gång.
+- **Ort:** skriv en ort (Montreal och Montréal, Mexico City och Ciudad de México, NYC och New York fungerar). Orten sparas till nästa gång.
 - **Från datum:** välj ett valfritt framtida datum så börjar listan där.
-- **Operahus och genre:** filterknapparna under.
+- **Operahus och genre:** filterknapparna under. Husen grupperas per land (USA, Kanada, Mexiko).
 - **Sök:** förstoringsglaset i titelraden söker på föreställning eller operahus.
 
 ## Språk
 
-Appen finns på engelska, svenska, danska, norska (bokmål), nynorska, finska och isländska och följer telefonens språk.
-På Android 13 och senare kan man också välja språk bara för appen: *Inställningar → Appar → Operaappen → Språk*.
-Andra språk får engelska.
+Appen finns på engelska, spanska och franska och följer telefonens språk (andra språk, även svenska, får engelska).
+På Android 13 och senare kan man välja språk bara för appen. Strängarna genereras med
+`python3 gen_strings.py android/app/src/main/res`; ortsnamnen finns i `ui/CityNames.kt` och sökaliasen i `CITY_ALIASES` i `ui/OperaViewModel.kt`.
+Opéra de Montréal publicerar titlarna på franska och engelska; appen väljer efter telefonens språk.
 
-Texterna ligger i `android/app/src/main/res/values*/strings.xml` (engelska i `values/`).
-När ett operahus publicerar sitt program på flera språk sparas titel, scen och länk på alla språken
-(engelska finns för Kungliga Operan, GöteborgsOperan, Norrlandsoperan, Det Kongelige Teater, Den Norske Opera,
-Bergen Nasjonale Opera, Finlands nationalopera – som också har svenska – och Savonlinna), och appen väljer
-efter telefonens språk – annars närmaste språk (t.ex. svenska för danska och norska läsare), sedan engelska,
-sedan originalet. Ortsrutan känner igen båda namnen på tvåspråkiga orter (Helsingfors/Helsinki, Vasa/Vaasa …).
-Hus som skriver med kyrilliska eller grekiska bokstäver: hämtarna sparar husens engelska titlar där husen har dem (Michajlovskij, NOVAT, Helikon, Sofia, Kyiv, Odessa, Aten), husnamnen finns på engelska (`LATIN_NAMES` i `houses_europe.py`) och Belgrad visas med serbisk latinsk skrift. Det som ändå bara finns på kyrilliska eller grekiska translittereras i appen (`data/Translit.kt`): nordisk stil på svenska, norska, danska, finska och isländska ("Sjtjelkuntjik"), engelsk stil på övriga språk ("Shchelkunchik"); på ryska, ukrainska, bulgariska, serbiska och grekiska visas originalet. Efter husets namn står orten ("Mikhailovsky Theatre, Sankt Petersburg").
-Övrig data från operahusen (titlar, spelplatser, operahusens egna anteckningar) visas som operahusen skriver den;
-genrer, statusar och vanliga anteckningar som "Premiär" översätts i appen.
+## Butikstexter och grafik
 
-I Play Console kan butikstexten läggas in på samma sju språk under *Butiksnärvaro → Huvudbutiksinfo → Hantera översättningar*.
+- `play-store/listing.py` skriver `play-store/LISTING.md` med butikstexter för en-US, es-419 och fr-CA och kontrollerar Plays teckengränser.
+  Texterna säger inte "gratis", eftersom appen kan bli betald.
+- `gen_icon/draw.py` ritar ikonen: samma egna förenklade teckning av Salle Le Peletier (Parisoperan 1821–1873) som i
+  European Opera, men inverterad – vitt hus på mörklila botten (`ikon_bakgrund` i `values/themes.xml`).
+  `python3 gen_icon/play_graphics.py` gör `play-store/icon-512.png` och `play-store/feature-1024x500.png`.
 
 ## Provperiod och köp
 
@@ -125,7 +117,7 @@ direkt, annars betalar Google tillbaka dem efter tre dygn.
 
 **I Play Console:**
 1. *Tjäna pengar → Produkter → Produkter i appen → Skapa produkt*: produkt-id **`unlock_app`** (måste stämma med
-   `Billing.PRODUCT_ID`), namn t.ex. "European Opera Performances", engångsköp. Aktivera produkten.
+   `Billing.PRODUCT_ID`), namn t.ex. "North American Opera Performances", engångsköp. Aktivera produkten.
 2. Priset: i EU visar Google Play priset **inklusive moms** och betalar in momsen själv. För €1 plus moms anger du
    priset per land med momsen påslagen (t.ex. €1,25 i Sverige), eller ett standardpris som Play räknar om per land.
 3. Köp kan bara provas med en version som laddats upp till Play (t.ex. *Testa → Intern testning*). Lägg in ditt
@@ -137,96 +129,59 @@ Enhetstester för tidslinjen: `cd android && ./gradlew testDebugUnitTest`.
 
 ## iPhone-appen
 
-Mappen `ios/` innehåller iPhone-versionen, skriven i SwiftUI (iOS 17 och senare). Koden är densamma i
-konserthusappen och operaappen; det som skiljer kommer från Android-appen via `ios/gen_ios.py`:
+Mappen `ios/` innehåller iPhone-versionen, skriven i SwiftUI (iOS 17 och senare). Koden är densamma som i de
+europeiska opera- och konserthusapparna; det som skiljer kommer från Android-appen via `ios/gen_ios.py`:
 
 | Från Android-appen | Blir i iPhone-appen |
 |---|---|
-| `res/values*/strings.xml` (18 språk) | `Localizable.strings` och `.stringsdict` (plural) per språk |
+| `res/values*/strings.xml` (engelska, spanska, franska) | `Localizable.strings` och `.stringsdict` (plural) per språk |
 | `ui/CityNames.kt`, `CITY_ALIASES` i `ui/OperaViewModel.kt` | `cities.json` (ortnamn på appens språk, ortssökning) |
 | `ui/Theme.kt` | `AppTheme.swift` (färger i ljust och mörkt läge) |
-| `applicationId`, `launcher_name` | bundle-id (understreck blir bindestreck) och namnet under ikonen |
-| `ios/AppIcon.png` (ritad ur `play-store/icon-512.svg`) | appikonen |
+| `applicationId`, `launcher_name` | bundle-id `com.north-american-opera-performances.app` (understreck blir bindestreck) och namnet under ikonen |
+| `ios/AppIcon.png` (ritad ur `gen_icon/play_graphics.py` i 1024×1024) | appikonen |
+
+Tiderna visas som i Android-appen: husets lokala tid med zonkoden under (ET, CT, MT, PT, MST för Arizona, CST för
+Mexiko; tabellen står i `ios/App/Strings.swift`), och med AM/PM eller 24 timmar efter telefonens inställning.
+"Från idag" räknas i varje hus egen tidszon. Kalenderknappen öppnar iPhonens ruta "Ny händelse" i husets tidszon.
 
 Texter som bara finns i iPhone-appen (App Store i stället för Google Play, "Återställ köp" m.m.) står i
 `ios/ios_strings.py`. Allt i `ios/Generated` skapas om varje gång och ska inte ändras för hand.
 
 **Bygga.** En iPhone-app kan bara byggas med Apples Xcode på en Mac. Därför byggs den i GitHub Actions på en Mac
-(*Bygg iPhone-appen*, `.github/workflows/ios.yml`): skriptet körs, Xcode-projektet skapas med XcodeGen, appen byggs,
-testerna körs i en iPhone-simulator och skärmbilder på svenska, engelska och tyska (och i mörkt läge) sparas som
-artefakten **iphone-skarmbilder**. Om bygget misslyckas står felen överst på körningens sida.
-Med en Mac: `cd ios && python3 gen_ios.py && xcodegen generate && open App.xcodeproj`.
+(*Bygg iPhone-appen*, `.github/workflows/ios.yml`; gratis eftersom repot är publikt): skriptet körs, Xcode-projektet
+skapas med XcodeGen, appen byggs, testerna körs i en iPhone-simulator och skärmbilder på engelska, spanska och
+franska (och engelska i mörkt läge) sparas som artefakten **iphone-skarmbilder**. Om bygget misslyckas står felen
+överst på körningens sida. Med en Mac: `cd ios && python3 gen_ios.py && xcodegen generate && open App.xcodeproj`.
 
 **Provperiod och köp** fungerar som i Android-appen (två veckor, påminnelser, låst efter fyra veckor), men via
 App Store (StoreKit 2, `ios/App/Shop.swift`). Första öppningen sparas också i iPhonens nyckelring, så provperioden
 börjar inte om om appen installeras om. "Återställ köp" finns på låssidan och under Om appen, eftersom Apple kräver det.
 
 **Lägga ut i App Store** (kräver Apple Developer Program, 99 USD/år):
-1. Skapa appen i App Store Connect med bundle-id:t ovan.
-2. Under *Köp inom appen* skapa två icke förbrukningsbara produkter: `unlock_app` (priset, ca 1 € plus moms) och
-   `trial_14_days` med priset 0 och namnet "14-day Trial". Den senare är hur Apple vill att en tidsbegränsad
-   provperiod före ett engångsköp ska se ut (App Review Guidelines 3.1.1); välkomstrutan startar den.
-3. Signering och uppladdning till TestFlight läggs till i byggflödet när kontot finns.
+1. Skapa appen i App Store Connect med bundle-id `com.north-american-opera-performances.app`.
+2. Under *Köp inom appen* skapa två icke förbrukningsbara produkter: `unlock_app` (priset) och `trial_14_days`
+   med priset 0 och namnet "14-day Trial". Den senare är hur Apple vill att en tidsbegränsad provperiod före ett
+   engångsköp ska se ut (App Review Guidelines 3.1.1); välkomstrutan startar den.
+3. Signering och uppladdning till TestFlight läggs till i byggflödet när kontot är aktiverat.
 
 ## Kom igång
 
-1. **Skapa ett publikt repo** på GitHub, t.ex. `operaappen`, och ladda upp innehållet i den här mappen.
+1. **Skapa ett publikt repo** på GitHub, `Stalbin/north-american-opera-performances`, och ladda upp innehållet i den här mappen.
    Repot måste vara publikt så att appen kan läsa datafilen utan inloggning.
-2. **Kör första hämtningen:** fliken *Actions* → *Hämta föreställningar* → *Run workflow*.
-   Efter någon minut finns `data/forestallningar.json` i repot. Sedan körs den automatiskt varje natt.
-3. **Bygg appen:** *Actions* → *Bygg Android-appen* → *Run workflow*. Under körningen finns en
-   APK att ladda ner och installera på en telefon för test. Datafilens adress sätts automatiskt
-   utifrån repots namn.
-4. **Google Play:** lägg upp signeringsnyckeln som hemligheter (se nedan), så bygger samma
-   körning även en AAB-fil som laddas upp i Play Console som en ny app.
-
-### Signering för Google Play
-
-Använd en egen uppladdningsnyckel för operaappen (inte samma som konsertappen behöver användas,
-men det går också bra). Skapa en med Android Studio (*Build → Generate Signed Bundle*) eller:
-
-```
-keytool -genkeypair -v -keystore operaappen-upload.jks -alias operaappen -keyalg RSA -keysize 2048 -validity 10000
-```
-
-Lägg sedan in under *Settings → Secrets and variables → Actions → Secrets*:
-
-| Namn | Värde |
-|---|---|
-| `KEYSTORE_BASE64` | innehållet i `base64 -w0 operaappen-upload.jks` |
-| `KEYSTORE_PASSWORD` | lösenordet till nyckelfilen |
-| `KEY_ALIAS` | `operaappen` (eller det alias du valde) |
-| `KEY_PASSWORD` | nyckelns lösenord |
-
-Spara nyckelfilen och lösenorden säkert – de behövs för varje uppdatering av appen.
-Versionsnumret (versionCode) räknas upp automatiskt för varje bygge.
+2. **Hämtningen** körs automatiskt varje dag (fliken *Actions* → *Hämta föreställningar* → *Run workflow* för att köra direkt).
+3. **Bygg appen:** *Actions* → *Bygg Android-appen*. Datafilens adress sätts automatiskt utifrån repots namn.
+4. **Google Play:** lägg upp signeringsnyckeln som hemligheter (`KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`, `KEY_PASSWORD`),
+   så bygger samma körning även en AAB-fil att ladda upp i Play Console som en ny app.
 
 ### App-id
 
-App-id:t är `com.european_opera_performances.myapp` (ange samma paketnamn när appen skapas i Play Console) i `android/app/build.gradle.kts` (`applicationId`).
-Det får inte ändras efter första uppladdningen till Play. (Kotlin-paketet heter fortfarande
-`se.operaappen.app` – det syns inte för användarna och behöver inte ändras.)
+`com.north_american_opera_performances.app` (i `android/app/build.gradle.kts`). Ange samma paketnamn när appen skapas i Play Console.
+Det går inte att ändra efter första uppladdningen. Kotlin-paketet heter fortfarande `se.operaappen.app`; det syns inte för användarna.
 
-## Bygga lokalt i Android Studio
+## Bygga lokalt
 
-Öppna mappen `android/`. Byt `DITT-GITHUB-NAMN` i `android/gradle.properties` mot ditt GitHub-namn
-så hämtar även lokala byggen rätt fil. För signerade byggen lokalt: skapa `android/keystore.properties`
-med `storeFile`, `storePassword`, `keyAlias`, `keyPassword` (filen ignoreras av git).
+Öppna `android/` i Android Studio, eller:
+`JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64 ANDROID_HOME=~/Android/Sdk ./gradlew assembleDebug`.
+För signerade byggen lokalt: skapa `android/keystore.properties` med `storeFile`, `storePassword`, `keyAlias`, `keyPassword` (filen ignoreras av git).
 
-## Om en webbplats ändras
-
-Om ett operahus bygger om sin webbplats kan hämtningen för just det huset sluta fungera.
-Då behåller appen husets föreställningar från förra lyckade hämtningen och de övriga husen
-uppdateras som vanligt. I `data/forestallningar.json` står `"status": "gammal-data"` och
-felet under `houses`, och i Actions-loggen syns `[FEL]` för huset.
-
-Koden för varje operahus ligger i `scraper/sources/`. Tester mot sparade sidutdrag: `python -m pytest scraper/tests`.
-Kör hämtningen lokalt: `pip install -r scraper/requirements.txt && python scraper/run.py`
-(eller bara vissa hus: `python scraper/run.py malmo-opera folkoperan`).
-
-## Lägga till fler operahus
-
-1. Lägg till huset i `scraper/houses.py`.
-2. Skriv en `fetch()` i `scraper/sources/` som returnerar `Performance`-objekt
-   (eller lägg till huset i `nortic.py` om det säljer biljetter via Nortic).
-3. Koppla in den i `FETCHERS` i `scraper/run.py`.
+Sekretesspolicy: [PRIVACY.md](PRIVACY.md).
