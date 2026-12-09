@@ -3,14 +3,15 @@ import Observation
 import StoreKit
 
 /// Engångsköpet via App Store (StoreKit 2). Produkterna skapas i App Store Connect under appen → Köp inom appen:
-///  - `unlock_app`: icke förbrukningsbar, priset sätts där (ca 1 € plus moms)
-///  - `trial_14_days`: icke förbrukningsbar med priset 0, namn "14-day Trial". Så vill Apple att en tidsbegränsad
+///  - `opera_unlock_app`: icke förbrukningsbar, priset sätts där (ca 1 € plus moms)
+///  - `opera_trial_14_days`: icke förbrukningsbar med priset 0, namn "14-day Trial". Så vill Apple att en tidsbegränsad
 ///    provperiod för en app med engångsköp ska se ut (App Review Guidelines 3.1.1). Appen fungerar även utan den.
 @MainActor
 @Observable
 final class Shop {
-    static let unlockID = "unlock_app"
-    static let trialID = "trial_14_days"
+    // Produkt-id:n är unika för hela utvecklarkontot i App Store, därför prefixet (opera_): unlock_app används av Arena.
+    static let unlockID = "opera_unlock_app"
+    static let trialID = "opera_trial_14_days"
 
     enum Message { case thanks, pending, unavailable, nothingToRestore }
 
