@@ -74,7 +74,7 @@ jobs:
           }
           # Butikssidan (6,9"): listan, ortfiltret, husvalet och mörkt läge
           shoot butik/1-list 25
-          shoot butik/2-city 15 -filter.city "Chicago"
+          shoot butik/2-city 15 -filter.city "Toronto"
           shoot butik/3-houses 15 -shot houses
           xcrun simctl ui "$UDID" appearance dark
           shoot butik/4-dark 15
