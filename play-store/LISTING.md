@@ -19,7 +19,7 @@ gjorda av `gen_icon/play_graphics.py`. Skärmbilder från telefonen (minst 2) la
 - Kan användare begära att data raderas? Ingen data samlas in; lokala inställningar raderas när appen avinstalleras.
 - Annonser: **Nej**. Målgrupp: alla åldrar, men appen riktar sig inte särskilt till barn.
 - Appåtkomst: alla funktioner är tillgängliga utan inloggning.
-- Köp i appen: ett engångsköp (produkt-id `unlock_app`) efter två veckors provperiod; betalningen sköts av Google Play.
+- Köp i appen: ett engångsköp (produkt-id `unlock_app`) efter tre dygns provperiod; betalningen sköts av Google Play.
 
 ## English (United States) (en-US)
 
@@ -35,7 +35,7 @@ N. American Opera Performances
 Opera, ballet and concerts at North America's opera houses – in one list.
 ```
 
-**Fullständig beskrivning** (1576 tecken)
+**Fullständig beskrivning** (1566 tecken)
 
 ```
 Find out what is on at the opera houses and opera festivals of the United States, Canada and Mexico – all in one place, from today onwards.
@@ -56,7 +56,7 @@ The app covers the larger opera companies and festivals, not every stage in Nort
 
 No advertising, no accounts and no tracking.
 
-Try the app for two weeks. After that it is unlocked for good with a one-time purchase in Google Play; without a purchase it stops working two weeks after the trial period ends.
+Try the app for three days. After that it is unlocked for good with a one-time purchase in Google Play; without a purchase it stops working when the trial period ends.
 ```
 
 ## Español (Latinoamérica) (es-419)
@@ -73,7 +73,7 @@ N. American Opera Performances
 Ópera, ballet y conciertos en los teatros de Norteamérica, en una sola lista.
 ```
 
-**Fullständig beskrivning** (1615 tecken)
+**Fullständig beskrivning** (1593 tecken)
 
 ```
 Descubre qué se presenta en los teatros y festivales de ópera de Estados Unidos, Canadá y México, todo en un solo lugar, a partir de hoy.
@@ -94,7 +94,7 @@ La app incluye las principales compañías y festivales de ópera, no todos los 
 
 Sin publicidad, sin cuentas y sin rastreo.
 
-Prueba la app durante dos semanas. Después se desbloquea para siempre con una compra única en Google Play; sin compra, deja de funcionar dos semanas después de que termine el periodo de prueba.
+Prueba la app durante tres días. Después se desbloquea para siempre con una compra única en Google Play; sin compra, deja de funcionar cuando termina el periodo de prueba.
 ```
 
 ## Français (Canada) (fr-CA)
@@ -111,7 +111,7 @@ N. American Opera Performances
 Opéra, ballet et concerts des maisons d'opéra d'Amérique du Nord, en une liste.
 ```
 
-**Fullständig beskrivning** (1795 tecken)
+**Fullständig beskrivning** (1774 tecken)
 
 ```
 Découvrez ce qui est à l'affiche des maisons d'opéra et des festivals d'opéra des États-Unis, du Canada et du Mexique – réunis en un seul endroit, à partir d'aujourd'hui.
@@ -132,5 +132,5 @@ L'application couvre les principales compagnies et festivals d'opéra, pas toute
 
 Aucune publicité, aucun compte, aucun pistage.
 
-Essayez l'application pendant deux semaines. Elle se débloque ensuite pour de bon avec un achat unique dans Google Play ; sans achat, elle cesse de fonctionner deux semaines après la fin de la période d'essai.
+Essayez l'application pendant trois jours. Elle se débloque ensuite pour de bon avec un achat unique dans Google Play; sans achat, elle cesse de fonctionner à la fin de la période d'essai.
 ```
