@@ -1,0 +1,26 @@
+Versionsinformation för version 1.1 (Google Play → Produktionsversion → Nyheter i den här versionen).
+Under 500 tecken per språk.
+
+<en-US>
+New in this version:
+• Map tab with all the opera houses
+• Near me: performances within 50 km (30 miles) – your location stays on the phone
+• Save performances with the star and get a reminder the evening before or two hours before
+• Home screen widget with your saved performances or the next ones at your chosen opera houses
+</en-US>
+
+<es-419>
+Novedades de esta versión:
+• Pestaña Mapa con todos los teatros de ópera
+• Cerca de mí: funciones a menos de 50 km; tu ubicación se queda en el teléfono
+• Guarda funciones con la estrella y recibe un recordatorio la tarde anterior o dos horas antes
+• Widget para la pantalla de inicio con tus funciones guardadas o las próximas en los teatros que elijas
+</es-419>
+
+<fr-CA>
+Nouveautés de cette version :
+• Onglet Carte avec toutes les maisons d'opéra
+• Près de moi : les représentations dans un rayon de 50 km; votre position reste sur le téléphone
+• Enregistrez des représentations avec l'étoile et recevez un rappel la veille au soir ou deux heures avant
+• Widget pour l'écran d'accueil avec vos représentations enregistrées ou les prochaines dans les maisons d'opéra choisies
+</fr-CA>

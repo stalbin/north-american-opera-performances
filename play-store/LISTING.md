@@ -14,7 +14,12 @@ gjorda av `gen_icon/play_graphics.py`. Skärmbilder från telefonen (minst 2) la
 
 ## Datasäkerhet (Play Console → Policy → Appinnehåll → Datasäkerhet)
 
-- Samlar eller delar appen användardata? **Nej.** Appen hämtar bara en offentlig datafil och sparar filterval lokalt.
+- Samlar eller delar appen användardata? **Nej.** Appen hämtar en offentlig datafil och sparar filterval och sparade
+  föreställningar lokalt. Positionen (Nära mig) används bara i telefonen för att räkna avstånd och lämnar den aldrig,
+  så den räknas inte som insamlad. Om Play frågar varför appen har positionsbehörighet: "Visa föreställningar
+  inom 50 km (Nära mig). Positionen behandlas bara på enheten och sparas eller skickas inte."
+- Notiser: används bara för påminnelser om föreställningar som användaren själv har sparat.
+- Kartbilderna (Android) hämtas från OpenFreeMap; ingen position skickas, bara vilket kartområde som visas.
 - Krypteras data under överföring? **Ja** (https till raw.githubusercontent.com).
 - Kan användare begära att data raderas? Ingen data samlas in; lokala inställningar raderas när appen avinstalleras.
 - Annonser: **Nej**. Målgrupp: alla åldrar, men appen riktar sig inte särskilt till barn.
@@ -35,7 +40,7 @@ N. American Opera Performances
 Opera, ballet and concerts at North America's opera houses – in one list.
 ```
 
-**Fullständig beskrivning** (1566 tecken)
+**Fullständig beskrivning** (1871 tecken)
 
 ```
 Find out what is on at the opera houses and opera festivals of the United States, Canada and Mexico – all in one place, from today onwards.
@@ -47,6 +52,10 @@ North American Opera Performances gathers the programs of more than 40 opera com
 • Filter by opera company and by genre: opera, operetta, ballet and dance, musical, concert, family
 • Search for a work or an opera company
 • Tap a performance to read more on the opera company's own page, or go straight to the box office
+• Map with all the opera houses – tap one to see what is on there
+• Near me: performances within 50 km (30 miles) of where you are; your location stays on the phone
+• Save performances with the star and get a reminder the evening before or two hours before
+• Home screen widget with the next performances
 • Dates and curtain times are always shown in the opera house's local time, wherever you are
 • Sold-out and cancelled performances and venues are shown when the opera company publishes them
 • Works offline with the most recently downloaded list
@@ -73,7 +82,7 @@ N. American Opera Performances
 Ópera, ballet y conciertos en los teatros de Norteamérica, en una sola lista.
 ```
 
-**Fullständig beskrivning** (1593 tecken)
+**Fullständig beskrivning** (1925 tecken)
 
 ```
 Descubre qué se presenta en los teatros y festivales de ópera de Estados Unidos, Canadá y México, todo en un solo lugar, a partir de hoy.
@@ -85,6 +94,10 @@ North American Opera Performances reúne la programación de más de 40 compañ�
 • Filtra por compañía y por género: ópera, opereta, ballet y danza, musical, concierto, familiar
 • Busca una obra o una compañía de ópera
 • Toca una función para saber más en la página de la compañía o ir directamente a la taquilla
+• Mapa con todos los teatros de ópera: toca uno para ver qué se presenta allí
+• Cerca de mí: funciones a menos de 50 km de donde estás; tu ubicación se queda en el teléfono
+• Guarda funciones con la estrella y recibe un recordatorio la tarde anterior o dos horas antes
+• Widget para la pantalla de inicio con las próximas funciones
 • Las fechas y horas se muestran siempre en la hora local del teatro, estés donde estés
 • Se indican las funciones agotadas y canceladas y los recintos cuando la compañía los publica
 • Funciona sin conexión con la última lista descargada
@@ -111,7 +124,7 @@ N. American Opera Performances
 Opéra, ballet et concerts des maisons d'opéra d'Amérique du Nord, en une liste.
 ```
 
-**Fullständig beskrivning** (1774 tecken)
+**Fullständig beskrivning** (2135 tecken)
 
 ```
 Découvrez ce qui est à l'affiche des maisons d'opéra et des festivals d'opéra des États-Unis, du Canada et du Mexique – réunis en un seul endroit, à partir d'aujourd'hui.
@@ -123,6 +136,10 @@ North American Opera Performances rassemble la programmation de plus de 40 compa
 • Filtrez par compagnie et par genre : opéra, opérette, ballet et danse, comédie musicale, concert, famille
 • Cherchez une œuvre ou une compagnie d'opéra
 • Touchez une représentation pour en savoir plus sur la page de la compagnie, ou allez directement à la billetterie
+• Carte de toutes les maisons d'opéra – touchez-en une pour voir ce qui y est présenté
+• Près de moi : les représentations dans un rayon de 50 km; votre position reste sur le téléphone
+• Enregistrez des représentations avec l'étoile et recevez un rappel la veille au soir ou deux heures avant
+• Widget pour l'écran d'accueil avec les prochaines représentations
 • Les dates et heures sont toujours celles de l'heure locale de la salle, où que vous soyez
 • Les représentations complètes et annulées et les salles sont indiquées lorsque la compagnie les publie
 • Fonctionne hors ligne avec la dernière liste téléchargée

@@ -99,16 +99,15 @@ Opéra de Montréal publicerar titlarna på franska och engelska; appen väljer 
 
 ## Provperiod och köp
 
-Appen fungerar i två veckor från första gången den öppnas. Därefter låses den upp med ett **engångsköp i Google Play**
+Appen fungerar i tre dygn från första gången den öppnas. Därefter låses den upp med ett **engångsköp i Google Play**
 (Play Billing Library 8, `data/Billing.kt`; tidslinjen i `data/Trial.kt`, skärmarna i `ui/Paywall.kt`):
 
 | Dag | Vad som händer |
 |---|---|
-| 0 | välkomstruta första gången appen öppnas: två veckors provperiod, därefter engångsköp (visas en gång) |
-| 0–6 | appen fungerar som vanligt |
-| 7–13 | påminnelse när appen öppnas: "Provperioden slutar om X dagar" (Köp / Senare) |
-| 14–27 | provperioden är slut; påminnelse när appen öppnas: "appen slutar fungera om X dagar" |
-| från 28 | bara låssidan med köpknappen och "Redan köpt? Kontrollera igen" |
+| 0 | välkomstruta första gången appen öppnas: tre dygns provperiod, därefter engångsköp (visas en gång) |
+| 0–2 | appen fungerar som vanligt; raden överst i listan visar hur många dygn som är kvar |
+| 2 | påminnelse när appen öppnas: "Provperioden slutar om X dagar" (Köp / Senare) |
+| från 3 | bara låssidan med köpknappen och "Redan köpt? Kontrollera igen" |
 
 Påminnelsen visas inte igen om den visats för mindre än en halvtimme sedan (byte av app, vriden skärm). Datumet för
 första öppningen följer med Androids säkerhetskopiering, och klockan räknas aldrig bakåt. Köpet sitter på
@@ -148,19 +147,34 @@ Texter som bara finns i iPhone-appen (App Store i stället för Google Play, "Å
 `ios/ios_strings.py`. Allt i `ios/Generated` skapas om varje gång och ska inte ändras för hand.
 
 **Bygga.** En iPhone-app kan bara byggas med Apples Xcode på en Mac. Därför byggs den i GitHub Actions på en Mac
-(*Bygg iPhone-appen*, `.github/workflows/ios.yml`; gratis eftersom repot är publikt): skriptet körs, Xcode-projektet
+(*Bygg iPhone-appen*, `.github/workflows/ios.yml`; utan kostnad eftersom repot är publikt): skriptet körs, Xcode-projektet
 skapas med XcodeGen, appen byggs, testerna körs i en iPhone-simulator och skärmbilder på engelska, spanska och
 franska (och engelska i mörkt läge) sparas som artefakten **iphone-skarmbilder**. Om bygget misslyckas står felen
 överst på körningens sida. Med en Mac: `cd ios && python3 gen_ios.py && xcodegen generate && open App.xcodeproj`.
 
-**Provperiod och köp** fungerar som i Android-appen (två veckor, påminnelser, låst efter fyra veckor), men via
+**Flikar:** Föreställningar, Karta och Sparade, i båda apparna. Kartan har en markör per operahus (MapKit på iPhone,
+MapLibre med kartbilder från OpenFreeMap på Android). *Nära mig* visar föreställningar inom 50 km; positionen frågas
+först när man trycker och lämnar aldrig telefonen. Stjärnan sparar en föreställning i telefonen, med påminnelse som lokal
+notis kvällen före (kl. 18 i husets tidszon) och/eller två timmar före. Widgeten på iPhone visar de närmaste
+föreställningarna i ett valt land (små filer i `data/widget/<land>.json`, som hämtaren skriver varje natt); på Android
+visar den sparade föreställningar, annars de närmaste på de valda husen.
+
+**Husens positioner** ligger i `data/hus-koordinater.json` och läggs in i datafilen av `scraper/run.py`. Filen byggs med
+`python3 scraper/geocode_houses.py` (OpenStreetMap via Nominatim, en fråga per sekund) när nya hus läggs till; hämtningen
+varje natt frågar inte Nominatim. Operasällskapen heter sällan som scenen de spelar på, så huvudscenernas positioner står
+i `HAND` i skriptet. Texterna för de nya funktionerna på engelska, spanska och franska finns i `gen_strings_features.py`
+(`python3 gen_strings_features.py android/app/src/main/res`), och iPhone-appen läser samma filer.
+
+**Provperiod och köp:** tre dygn från första öppningen, en påminnelse det sista dygnet, därefter låst tills appen köps. Det sker via
 App Store (StoreKit 2, `ios/App/Shop.swift`). Första öppningen sparas också i iPhonens nyckelring, så provperioden
-börjar inte om om appen installeras om. "Återställ köp" finns på låssidan och under Om appen, eftersom Apple kräver det.
+börjar inte om om appen installeras om. Raden överst i listan visar hur många dygn som är kvar och öppnar *Lås upp appen* (status, vad som låses, pris, köp och
+"Återställ köp"), som också nås under Om appen. Köpet ska alltid gå att nå, inte bara på låssidan: Apple avslog EU-operaappen enligt
+5.6 när låsningen inte syntes under granskningen. Anteckningar till granskaren finns i `ios/anteckningar-till-granskningen.txt`.
 
 **Lägga ut i App Store** (kräver Apple Developer Program, 99 USD/år):
 1. Skapa appen i App Store Connect med bundle-id `com.north-american-opera-performances.app`.
-2. Under *Köp inom appen* skapa två icke förbrukningsbara produkter: `opera_unlock_app` (priset) och `opera_trial_14_days`
-   med priset 0 och namnet "14-day Trial". Den senare är hur Apple vill att en tidsbegränsad provperiod före ett
+2. Under *Köp inom appen* skapa två icke förbrukningsbara produkter: `opera_unlock_app` (priset) och `opera_3_day_trial`
+   med priset 0 och namnet "3-day Trial" (namnet måste stämma med provperiodens längd). Den senare är hur Apple vill att en tidsbegränsad provperiod före ett
    engångsköp ska se ut (App Review Guidelines 3.1.1); välkomstrutan startar den.
    Produkt-id:n är unika för hela utvecklarkontot, därför prefixet (`unlock_app` används redan av Arena-appen).
    I Google Play heter engångsköpet fortfarande `unlock_app`.
