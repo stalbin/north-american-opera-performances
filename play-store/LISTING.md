@@ -17,7 +17,7 @@ gjorda av `gen_icon/play_graphics.py`. Skärmbilder från telefonen (minst 2) la
 - Samlar eller delar appen användardata? **Nej.** Appen hämtar en offentlig datafil och sparar filterval och sparade
   föreställningar lokalt. Positionen (Nära mig) används bara i telefonen för att räkna avstånd och lämnar den aldrig,
   så den räknas inte som insamlad. Om Play frågar varför appen har positionsbehörighet: "Visa föreställningar
-  inom 50 km (Nära mig). Positionen behandlas bara på enheten och sparas eller skickas inte."
+  inom 50 km (Nära mig). Positionen behandlas bara på enheten och skickas aldrig; widgeten använder den senaste positionen, avrundad till ca 1 km och sparad bara i telefonen."
 - Notiser: används bara för påminnelser om föreställningar som användaren själv har sparat.
 - Kartbilderna (Android) hämtas från OpenFreeMap; ingen position skickas, bara vilket kartområde som visas.
 - Krypteras data under överföring? **Ja** (https till raw.githubusercontent.com).
@@ -55,7 +55,7 @@ North American Opera Performances gathers the programs of more than 40 opera com
 • Map with all the opera houses – tap one to see what is on there
 • Near me: performances within 50 km (30 miles) of where you are; your location stays on the phone
 • Save performances with the star and get a reminder the evening before or two hours before
-• Home screen widget with the next performances
+• Home screen widget with the performances near you (within 30 miles), or in a country you choose
 • Dates and curtain times are always shown in the opera house's local time, wherever you are
 • Sold-out and cancelled performances and venues are shown when the opera company publishes them
 • Works offline with the most recently downloaded list
@@ -97,7 +97,7 @@ North American Opera Performances reúne la programación de más de 40 compañ�
 • Mapa con todos los teatros de ópera: toca uno para ver qué se presenta allí
 • Cerca de mí: funciones a menos de 50 km de donde estás; tu ubicación se queda en el teléfono
 • Guarda funciones con la estrella y recibe un recordatorio la tarde anterior o dos horas antes
-• Widget para la pantalla de inicio con las próximas funciones
+• Widget para la pantalla de inicio con las funciones cerca de ti (a menos de 50 km) o en el país que elijas
 • Las fechas y horas se muestran siempre en la hora local del teatro, estés donde estés
 • Se indican las funciones agotadas y canceladas y los recintos cuando la compañía los publica
 • Funciona sin conexión con la última lista descargada
@@ -139,7 +139,7 @@ North American Opera Performances rassemble la programmation de plus de 40 compa
 • Carte de toutes les maisons d'opéra – touchez-en une pour voir ce qui y est présenté
 • Près de moi : les représentations dans un rayon de 50 km; votre position reste sur le téléphone
 • Enregistrez des représentations avec l'étoile et recevez un rappel la veille au soir ou deux heures avant
-• Widget pour l'écran d'accueil avec les prochaines représentations
+• Widget pour l'écran d'accueil avec les représentations près de vous (à moins de 50 km) ou dans le pays de votre choix
 • Les dates et heures sont toujours celles de l'heure locale de la salle, où que vous soyez
 • Les représentations complètes et annulées et les salles sont indiquées lorsque la compagnie les publie
 • Fonctionne hors ligne avec la dernière liste téléchargée
