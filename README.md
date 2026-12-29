@@ -46,8 +46,9 @@ hämtningen använder (föreställningar som har passerat sorteras bort automati
 2. Kör `python3 scraper/manual/met_from_html.py ~/Downloads/"Calendar _ Metropolitan Opera"*.html`.
 3. Ladda upp den nya `scraper/manual/met-opera.json` till repot.
 
-Gör om det när Met lägger ut nästa säsong eller ändrar i schemat (några gånger per år). Inläst 29 november 2026:
-186 föreställningar 30 november 2026 – 24 juli 2027, inklusive American Ballet Theatres vårsäsong på Met. Utsålt och inställt syns inte.
+Gör om det när Met lägger ut nästa säsong eller ändrar i schemat (några gånger per år). Inläst 29 december 2026:
+156 föreställningar 30 december 2026 – 24 juli 2027, inklusive American Ballet Theatres vårsäsong på Met.
+I februari 2027 spelar Met ingenting ("There are no available productions this month"), så den månaden är tom. Utsålt och inställt syns inte.
 
 ### Hus som inte går att hämta just nu (0 föreställningar)
 
